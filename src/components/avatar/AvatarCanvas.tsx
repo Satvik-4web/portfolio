@@ -83,20 +83,18 @@ export const AvatarCanvas: React.FC<AvatarCanvasProps> = ({ config, className = 
 
     // Routing: Default is Satvik's interactive 3D avatar bust.
     // ?toon=1 forces procedural cartoon ToonHead.
+    // ?glb=1 attempts optional /public/face.glb load.
     const params = new URLSearchParams(window.location.search);
     setUseToon(params.get('toon') === '1');
 
-    // Verify if face.glb exists and is an actual binary model, not HTML SPA fallback
-    fetch(`${import.meta.env.BASE_URL}face.glb`, { method: 'HEAD' })
-      .then((res) => {
-        const ct = res.headers.get('content-type') || '';
-        if (res.ok && !ct.includes('text/html')) {
-          setHasGLB(true);
-        } else {
-          setHasGLB(false);
-        }
-      })
-      .catch(() => setHasGLB(false));
+    if (params.get('glb') === '1') {
+      fetch(`${import.meta.env.BASE_URL}face.glb`, { method: 'HEAD' })
+        .then((res) => {
+          const ct = res.headers.get('content-type') || '';
+          setHasGLB(res.ok && !ct.includes('text/html'));
+        })
+        .catch(() => setHasGLB(false));
+    }
 
     // IntersectionObserver to pause rendering when off-screen
     const observer = new IntersectionObserver(

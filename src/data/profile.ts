@@ -25,11 +25,11 @@ export interface Profile {
 export const profile: Profile = {
   name: "Satvik",
   fullName: "Satvik Ganda",
-  role: "AI Engineer | Full-Stack Developer | Agentic Systems Builder",
+  role: "AI Engineering | Machine Learning | RAG & LLM Systems | Computer Vision",
   positioning: "AI Engineer & Systems Builder",
   centralMessage: "Building Intelligent Systems That Actually Work.",
-  headline: "Building AI-powered products, intelligent systems, and immersive digital experiences.",
-  secondaryHeadline: "Specializing in Agentic AI, Machine Learning, Full-Stack Architecture, and 3D Interactive Experiences.",
+  headline: "Building AI systems from data to deployment — RAG pipelines on local LLMs, multi-agent workflows, computer vision, and full-stack platforms.",
+  secondaryHeadline: "Computer Engineering @ TIET '28 · Software Dev Intern (NBA SAR / DSAI) · Agency Co-founder & CTO",
   institution: "Thapar Institute of Engineering & Technology (TIET), Patiala",
   degree: "B.E. in Computer Engineering",
   graduationYear: "2028",
@@ -43,15 +43,15 @@ export const profile: Profile = {
   resumeUrl: "./resume.pdf",
   tagline: "BUILD → BREAK → LEARN → REBUILD",
   bioParagraphs: [
-    "I'm a Computer Engineering student at Thapar Institute of Engineering & Technology, focused on engineering intelligent software systems that bridge AI research and real-world applications.",
-    "From developing autonomous browser agents and local-first RAG pipelines to engineering full-stack platforms and immersive 3D digital experiences, I take concepts from first principles to resilient production systems.",
-    "As co-founder and CTO of a development agency, I lead engineering architecture and client system delivery. I believe in understanding systems deeply, experimenting relentlessly, and shipping technology that solves meaningful problems."
+    "I'm a Computer Engineering undergraduate at Thapar Institute of Engineering & Technology (Class of 2028) building AI systems from data to deployment: RAG pipelines on local LLMs, multi-agent workflows, computer-vision models, and production-style ML pipelines.",
+    "Currently working as a Software Development Intern on the NBA Self-Assessment Report (SAR) platform at DSAI, TIET, while serving as Co-founder & CTO of a development agency.",
+    "I enjoy moving from an open-ended problem statement to a working, evaluated prototype—whether that's GPS-denied aerial localization aligned with DRDO DIA-CoE, a 24-hour collaborative human-AI workspace, or an ELC-funded 3D/VR campus platform."
   ],
   currentlyExploring: [
-    "Agentic AI & Multi-Agent Workflows",
-    "LLM Orchestration & LangGraph",
-    "Retrieval-Augmented Generation (RAG)",
-    "Computer Vision & Geo-Localization",
-    "Scalable Distributed Architecture"
+    "Multi-Agent Orchestration & Recovery",
+    "Local LLMs & RAG (Ollama + Qdrant)",
+    "Visual Geo-Localization & GeoTIFF",
+    "Desktop Voice Agents (RALLY 3.0)",
+    "Outcome-Based Academic Analytics"
   ]
 };

@@ -3,11 +3,12 @@ import { FadeIn } from '../components/ui/FadeIn';
 import { AnimatedText } from '../components/ui/AnimatedText';
 import { ContactButton } from '../components/ui/ContactButton';
 import { AboutObjects } from '../components/three/AboutObjects';
+import { SpotlightCard } from '../components/ui/SpotlightCard';
 import { profile } from '../data/profile';
 import { Sparkles, Compass } from 'lucide-react';
 
 const ABOUT_MAIN_PARAGRAPH =
-  "I'm a Computer Engineering student at Thapar Institute of Engineering & Technology and co-founder & CTO of a development agency. I focus on engineering intelligent systems that bridge AI research and real-world applications—from autonomous browser agents and local-first RAG pipelines to high-throughput full-stack platforms and immersive 3D digital experiences. I believe in understanding systems deeply, experimenting relentlessly, and shipping technology that solves meaningful problems.";
+  "I'm a Computer Engineering undergraduate at Thapar Institute of Engineering & Technology (Class of 2028) building AI systems from data to deployment: RAG pipelines on local LLMs, multi-agent workflows, computer-vision models, and production-style ML pipelines. Currently interning on the NBA SAR accreditation platform at DSAI, TIET and serving as Co-founder & CTO of a development agency.";
 
 export const AboutSection: React.FC = () => {
   const sectionRef = useRef<HTMLElement>(null);
@@ -17,7 +18,6 @@ export const AboutSection: React.FC = () => {
     const el = sectionRef.current;
     if (!el) return;
 
-    // Section-level safety net: force all text visible 1.5s after section enters viewport
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
@@ -65,56 +65,61 @@ export const AboutSection: React.FC = () => {
         </FadeIn>
 
         {/* Central Brand Motto */}
-        <FadeIn delay={0.12} y={20} forceVisible={forceVisible} className="mt-4 mb-8 sm:mb-12">
+        <FadeIn delay={0.12} y={20} forceVisible={forceVisible} className="mt-4 mb-8 sm:mb-10">
           <p className="font-mono text-sm sm:text-base md:text-lg text-[#5EEAD4] tracking-wide max-w-2xl">
             &ldquo;{profile.centralMessage}&rdquo;
           </p>
         </FadeIn>
 
         {/* AnimatedText paragraph */}
-        <div className="w-full max-w-[640px] mx-auto px-4">
+        <div className="w-full max-w-[660px] mx-auto px-2 sm:px-4">
           <AnimatedText
             text={ABOUT_MAIN_PARAGRAPH}
             forceVisible={forceVisible}
             className="text-[#D7E2EA] font-normal text-center text-base sm:text-lg md:text-xl leading-relaxed tracking-normal"
           />
 
-          {/* Currently Exploring Grid */}
+          {/* Currently Exploring Grid inside SpotlightCard */}
           <FadeIn delay={0.2} y={20} forceVisible={forceVisible} className="mt-10 sm:mt-12">
-            <div className="w-full p-5 sm:p-6 rounded-2xl bg-[#11161D]/80 border border-[#1E2733] text-left">
-              <div className="flex items-center gap-2 font-mono text-xs text-[#8AA2FF] uppercase tracking-wider mb-3">
-                <Sparkles className="w-3.5 h-3.5 text-[#5EEAD4]" />
-                <span>Currently Exploring</span>
+            <SpotlightCard className="w-full p-5 sm:p-6 rounded-2xl bg-[#11161D]/85 border border-[#1E2733] text-left backdrop-blur-sm">
+              <div className="flex items-center justify-between gap-2 font-mono text-xs text-[#8AA2FF] uppercase tracking-wider mb-3">
+                <span className="flex items-center gap-2">
+                  <Sparkles className="w-3.5 h-3.5 text-[#5EEAD4]" />
+                  <span>Currently Exploring & Shipping</span>
+                </span>
+                <span className="text-[10px] text-white/40 hidden sm:inline">ACTIVE STACK</span>
               </div>
               <div className="flex flex-wrap gap-2">
                 {profile.currentlyExploring.map((topic) => (
                   <span
                     key={topic}
-                    className="font-mono text-xs px-3 py-1.5 rounded-lg bg-[#161D28] border border-[#1E2733] text-[#D7E2EA] hover:border-[#5EEAD4]/60 transition-colors flex items-center gap-1.5"
+                    className="font-mono text-xs px-3 py-1.5 rounded-lg bg-[#161D28] border border-[#1E2733] text-[#D7E2EA] hover:border-[#5EEAD4]/70 hover:-translate-y-0.5 transition-all duration-200 flex items-center gap-1.5"
                   >
                     <span className="w-1.5 h-1.5 rounded-full bg-[#5EEAD4]" />
                     <span>{topic}</span>
                   </span>
                 ))}
               </div>
-            </div>
+            </SpotlightCard>
           </FadeIn>
 
-          {/* Status Row: Pulsing mint dot + TIET class of 2028 + Agency CTO */}
+          {/* Status Row */}
           <FadeIn delay={0.25} y={15} forceVisible={forceVisible} className="mt-6">
-            <div className="inline-flex flex-wrap items-center justify-center gap-3 sm:gap-4 font-mono text-xs text-[#D7E2EA]/70 bg-[#11161D]/80 border border-[#1E2733] px-4 py-2 rounded-full">
+            <div className="inline-flex flex-wrap items-center justify-center gap-3 sm:gap-4 font-mono text-xs text-[#D7E2EA]/75 bg-[#11161D]/80 border border-[#1E2733] px-4 py-2 rounded-full">
               <span className="flex items-center gap-2 text-[#5EEAD4]">
                 <span className="w-2 h-2 rounded-full bg-[#5EEAD4] animate-pulse" />
-                <span>TIET · Computer Engineering (2028)</span>
+                <span>TIET · B.E. Computer Engineering (2028)</span>
               </span>
               <span className="text-white/30 hidden sm:inline">•</span>
-              <span className="text-white/70">Co-founder & CTO</span>
+              <span className="text-[#8AA2FF]">NBA SAR Intern (DSAI)</span>
+              <span className="text-white/30 hidden sm:inline">•</span>
+              <span className="text-white/70">Agency CTO</span>
             </div>
           </FadeIn>
         </div>
 
         {/* Spacing to Contact Button */}
-        <div className="h-12 sm:h-16 md:h-20" />
+        <div className="h-10 sm:h-14 md:h-16" />
 
         {/* Contact Button */}
         <FadeIn delay={0.3} y={20} forceVisible={forceVisible}>

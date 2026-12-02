@@ -1,6 +1,6 @@
-import React, { useState } from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
-import { Github, Linkedin, FileText, ArrowDown } from 'lucide-react';
+import React, { useState, useRef } from 'react';
+import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
+import { Github, Linkedin, FileText, ArrowDown, Command } from 'lucide-react';
 import { ScrambleText } from '../components/ui/ScrambleText';
 import { Magnet } from '../components/ui/Magnet';
 import { HeroObject } from '../components/three/HeroObject';
@@ -17,9 +17,22 @@ const NAV_LINKS = [
   { label: 'Contact', href: '#contact' },
 ];
 
-export const HeroSection: React.FC = () => {
+interface HeroSectionProps {
+  onOpenCommandPalette?: () => void;
+}
+
+export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenCommandPalette }) => {
   const reducedMotion = useReducedMotion();
   const [avatarConfig, setAvatarConfig] = useState<AvatarConfig>(defaultAvatarConfig);
+  const heroRef = useRef<HTMLElement>(null);
+
+  const { scrollYProgress } = useScroll({
+    target: heroRef,
+    offset: ['start start', 'end start'],
+  });
+
+  const headingY = useTransform(scrollYProgress, [0, 1], [0, 80]);
+  const avatarY = useTransform(scrollYProgress, [0, 1], [0, 45]);
 
   const handleScrollTo = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
     e.preventDefault();
@@ -33,9 +46,20 @@ export const HeroSection: React.FC = () => {
 
   return (
     <section
+      ref={heroRef}
       id="hero"
-      className="relative w-full min-h-screen flex flex-col justify-between overflow-x-clip bg-[#0C0C0C] select-none"
+      className="relative w-full min-h-screen flex flex-col justify-between overflow-hidden bg-[#0C0C0C] select-none"
     >
+      {/* Subtle Ambient Architectural Radial Aura behind 3D Avatar */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute left-1/2 bottom-10 -translate-x-1/2 w-[360px] h-[360px] sm:w-[540px] sm:h-[540px] rounded-full opacity-25 blur-3xl z-0"
+        style={{
+          background:
+            'radial-gradient(circle, rgba(94,234,212,0.22) 0%, rgba(138,162,255,0.14) 45%, transparent 72%)',
+        }}
+      />
+
       {/* 1. Top Section: Navigation + Elevated Heading (z-10, behind avatar) */}
       <div className="w-full flex flex-col z-10 pointer-events-none">
         {/* Navbar */}
@@ -47,21 +71,32 @@ export const HeroSection: React.FC = () => {
           aria-label="Main Navigation"
         >
           {/* Nav Links */}
-          <div className="flex items-center gap-3 sm:gap-6 md:gap-8 flex-wrap">
+          <div className="flex items-center gap-3 sm:gap-5 md:gap-7 flex-wrap">
             {NAV_LINKS.map((link) => (
               <a
                 key={link.label}
                 href={link.href}
                 onClick={(e) => handleScrollTo(e, link.href)}
-                className="text-[#D7E2EA] font-medium uppercase tracking-wider text-xs sm:text-sm md:text-base lg:text-[1.15rem] transition-opacity duration-200 hover:opacity-70 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#5EEAD4] rounded px-1"
+                className="text-[#D7E2EA] font-medium uppercase tracking-wider text-xs sm:text-sm md:text-base lg:text-[1.1rem] transition-opacity duration-200 hover:opacity-70 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#5EEAD4] rounded px-1"
               >
                 <ScrambleText text={link.label} />
               </a>
             ))}
           </div>
 
-          {/* Social Quick-Links & Resume Pill */}
-          <div className="flex items-center gap-2 sm:gap-3">
+          {/* Social Quick-Links, Command Palette & Resume Pill */}
+          <div className="flex items-center gap-2 sm:gap-2.5">
+            {onOpenCommandPalette && (
+              <button
+                type="button"
+                onClick={onOpenCommandPalette}
+                title="Quick Command Palette (Ctrl+K)"
+                className="hidden md:inline-flex items-center gap-1.5 font-mono text-[11px] px-3 py-1.5 rounded-full bg-[#11161D] border border-[#1E2733] hover:border-[#8AA2FF] text-[#D7E2EA]/80 hover:text-[#8AA2FF] transition-colors"
+              >
+                <Command className="w-3 h-3 text-[#8AA2FF]" />
+                <span>K</span>
+              </button>
+            )}
             <a
               href={profile.github}
               target="_blank"
@@ -93,8 +128,11 @@ export const HeroSection: React.FC = () => {
           </div>
         </motion.nav>
 
-        {/* Hero Heading: Layered strictly BEHIND the 3D avatar (z-10) */}
-        <div className="w-full overflow-hidden px-4 sm:px-6 md:px-8 mt-2 sm:mt-3 md:mt-4 flex justify-center pointer-events-none">
+        {/* Hero Heading: Layered behind the 3D avatar with gentle scroll parallax */}
+        <motion.div
+          style={reducedMotion ? undefined : { y: headingY }}
+          className="w-full overflow-hidden px-4 sm:px-6 md:px-8 mt-2 sm:mt-3 md:mt-4 flex justify-center pointer-events-none"
+        >
           <motion.h1
             initial={reducedMotion ? false : { opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
@@ -103,15 +141,16 @@ export const HeroSection: React.FC = () => {
           >
             Hi, i&apos;m satvik
           </motion.h1>
-        </div>
+        </motion.div>
       </div>
 
-      {/* 2. Interactive 3D Avatar (z-20, stands boldly IN FRONT OF the heading with deep 3D drop shadow) */}
-      <div className="absolute left-1/2 -translate-x-1/2 z-20 w-[270px] h-[340px] sm:w-[410px] sm:h-[480px] md:w-[490px] md:h-[550px] lg:w-[570px] lg:h-[620px] bottom-16 sm:bottom-0 pointer-events-auto flex items-center justify-center overflow-visible opacity-90 sm:opacity-100">
+      {/* 2. Interactive 3D Avatar (z-20, stands cleanly in upper-mid open area on mobile, anchored bottom on desktop) */}
+      <div className="relative sm:absolute sm:left-1/2 sm:-translate-x-1/2 mx-auto my-auto sm:my-0 z-20 w-[265px] h-[310px] sm:w-[410px] sm:h-[480px] md:w-[490px] md:h-[550px] lg:w-[570px] lg:h-[620px] sm:bottom-0 pointer-events-auto flex items-center justify-center overflow-visible">
         <motion.div
+          style={reducedMotion ? undefined : { y: avatarY }}
           initial={reducedMotion ? false : { opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.9, delay: 0.45, ease: [0.25, 0.1, 0.25, 1] }}
+          transition={{ duration: 0.9, delay: 0.35, ease: [0.25, 0.1, 0.25, 1] }}
           className="w-full h-full flex items-center justify-center overflow-visible drop-shadow-[0_25px_50px_rgba(0,0,0,0.95)]"
         >
           <Magnet
@@ -127,26 +166,24 @@ export const HeroSection: React.FC = () => {
       </div>
 
       {/* 3. Bottom Bar (z-30) */}
-      <div className="w-full flex flex-col sm:flex-row justify-between items-start sm:items-end gap-5 pb-6 sm:pb-8 md:pb-10 px-5 sm:px-8 md:px-10 z-30 pointer-events-auto bg-gradient-to-t from-[#0C0C0C] via-[#0C0C0C]/90 to-transparent pt-8 sm:pt-0">
+      <div className="w-full flex flex-col sm:flex-row justify-between items-start sm:items-end gap-4 sm:gap-5 pb-6 sm:pb-8 md:pb-10 px-5 sm:px-8 md:px-10 z-30 pointer-events-auto bg-gradient-to-t from-[#0C0C0C] via-[#0C0C0C]/90 to-transparent pt-4 sm:pt-0">
         {/* Left column: Refined Headline & Positioning */}
         <motion.div
           initial={reducedMotion ? false : { opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.35, ease: [0.25, 0.1, 0.25, 1] }}
-          className="space-y-1.5 sm:space-y-2 max-w-[320px] sm:max-w-[360px] md:max-w-[420px]"
+          className="space-y-1.5 sm:space-y-2 max-w-[340px] sm:max-w-[380px] md:max-w-[440px]"
         >
           <div className="font-mono text-[9px] sm:text-xs text-[#5EEAD4] flex items-center gap-1.5 uppercase tracking-wider font-semibold">
             <span className="animate-cursor-blink font-bold">▍</span>
             <span>{profile.role}</span>
           </div>
 
-          <p
-            className="text-[#D7E2EA] font-semibold leading-snug tracking-tight text-sm sm:text-base md:text-lg"
-          >
+          <p className="text-[#D7E2EA] font-semibold leading-snug tracking-tight text-sm sm:text-base md:text-lg">
             {profile.headline}
           </p>
 
-          <p className="text-[11px] sm:text-xs md:text-sm text-[#D7E2EA]/60 font-light leading-relaxed hidden sm:block">
+          <p className="text-[11px] sm:text-xs text-[#D7E2EA]/65 font-mono leading-relaxed hidden sm:block">
             {profile.secondaryHeadline}
           </p>
         </motion.div>
@@ -158,7 +195,6 @@ export const HeroSection: React.FC = () => {
           transition={{ duration: 0.7, delay: 0.45, ease: [0.25, 0.1, 0.25, 1] }}
           className="flex flex-row items-center gap-2.5 sm:gap-3 shrink-0 w-full sm:w-auto"
         >
-          {/* Action 1: Explore My Work */}
           <a
             href="#projects"
             onClick={(e) => handleScrollTo(e, '#projects')}
@@ -174,7 +210,6 @@ export const HeroSection: React.FC = () => {
             <ArrowDown className="w-3.5 h-3.5" />
           </a>
 
-          {/* Action 2: Download Resume */}
           <a
             href={resumeHref}
             target="_blank"

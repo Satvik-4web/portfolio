@@ -22,7 +22,7 @@ export const FooterSection: React.FC = () => {
   return (
     <footer
       id="contact"
-      className="relative w-full min-h-[75vh] flex flex-col justify-between items-center bg-[#0C0C0C] px-5 sm:px-8 md:px-12 py-20 text-center select-none z-10 border-t border-[#1E2733]"
+      className="relative w-full min-h-[75vh] flex flex-col justify-between items-center bg-[#0C0C0C] px-5 sm:px-8 md:px-12 pt-20 pb-24 sm:pb-28 text-center select-none z-10 border-t border-[#1E2733]"
       aria-label="Footer and Contact"
     >
       {/* Top spacer */}
@@ -31,9 +31,10 @@ export const FooterSection: React.FC = () => {
       {/* Center call to action */}
       <div className="w-full max-w-4xl mx-auto my-auto flex flex-col items-center gap-8 py-10">
         <FadeIn delay={0} y={30} className="w-full">
-          <span className="font-mono text-xs uppercase tracking-widest text-[#5EEAD4] block mb-3">
-            06 // INITIATE TRANSMISSION
-          </span>
+          <div className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-[#5EEAD4] bg-[#11161D] border border-[#1E2733] px-3.5 py-1.5 rounded-full mb-5">
+            <span className="w-2 h-2 rounded-full bg-[#5EEAD4] animate-pulse" />
+            <span>06 // OPEN FOR AI/ML &amp; FULL-STACK ENGINEERING</span>
+          </div>
           <h2
             className="hero-heading font-black uppercase leading-tight tracking-tight select-none"
             style={{ fontSize: 'clamp(2.5rem, 8vw, 110px)' }}

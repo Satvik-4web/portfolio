@@ -1,9 +1,21 @@
-import React from 'react';
+import React, { useRef } from 'react';
+import { motion, useScroll, useTransform, useReducedMotion } from 'framer-motion';
 import { experiences } from '../data/experience';
 import { FadeIn } from '../components/ui/FadeIn';
-import { Briefcase, Milestone } from 'lucide-react';
+import { SpotlightCard } from '../components/ui/SpotlightCard';
+import { Briefcase, Milestone, Github } from 'lucide-react';
 
 export const ExperienceSection: React.FC = () => {
+  const listRef = useRef<HTMLDivElement>(null);
+  const reducedMotion = useReducedMotion();
+
+  const { scrollYProgress } = useScroll({
+    target: listRef,
+    offset: ['start 0.75', 'end 0.75'],
+  });
+
+  const lineScaleY = useTransform(scrollYProgress, [0, 1], [0, 1]);
+
   return (
     <section
       id="experience"
@@ -16,7 +28,7 @@ export const ExperienceSection: React.FC = () => {
           <div>
             <div className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-[#5EEAD4] mb-3">
               <Milestone className="w-3.5 h-3.5 text-[#5EEAD4]" />
-              <span>03 // EXPERIENCE & TRAJECTORY</span>
+              <span>03 // EXPERIENCE &amp; TRAJECTORY</span>
             </div>
             <FadeIn delay={0} y={30}>
               <h2
@@ -29,31 +41,55 @@ export const ExperienceSection: React.FC = () => {
           </div>
 
           <p className="font-mono text-xs sm:text-sm text-[#D7E2EA]/60 max-w-md leading-relaxed">
-            Leading engineering architecture as an agency CTO, executing defense-aligned vision research, and winning university grant funding for spatial computing systems.
+            Interning on NBA accreditation analytics at DSAI TIET, leading engineering architecture as agency CTO, executing DRDO-aligned vision research, and building INR 1.1L ELC grant platforms.
           </p>
         </div>
 
-        {/* Timeline List */}
-        <div className="relative border-l border-[#1E2733] ml-3 sm:ml-6 pl-6 sm:pl-10 space-y-12 sm:space-y-16">
+        {/* Scroll-Drawn Timeline */}
+        <div ref={listRef} className="relative ml-3 sm:ml-6 pl-6 sm:pl-10 space-y-10 sm:space-y-14">
+          {/* Static Background Track */}
+          <div className="absolute left-0 top-0 bottom-0 w-px bg-[#1E2733]" aria-hidden="true" />
+          {/* Animated Scroll-Drawn Glowing Line */}
+          {!reducedMotion && (
+            <motion.div
+              style={{ scaleY: lineScaleY, transformOrigin: 'top center' }}
+              className="absolute left-[-0.5px] top-0 bottom-0 w-[2px] bg-gradient-to-b from-[#5EEAD4] via-[#8AA2FF] to-[#F5C26B] shadow-[0_0_12px_rgba(94,234,212,0.5)]"
+              aria-hidden="true"
+            />
+          )}
+
           {experiences.map((exp, index) => (
             <FadeIn
               key={`${exp.role}-${index}`}
-              delay={index * 0.08}
-              y={25}
+              delay={index * 0.06}
+              y={24}
               className="relative group"
             >
               {/* Timeline Node Indicator */}
-              <div className="absolute -left-[31px] sm:-left-[47px] top-1.5 w-3.5 h-3.5 rounded-full bg-[#11161D] border-2 border-[#5EEAD4] group-hover:scale-125 group-hover:bg-[#5EEAD4] transition-all duration-300" />
+              <div className="absolute -left-[31px] sm:-left-[47px] top-6 w-3.5 h-3.5 rounded-full bg-[#11161D] border-2 border-[#5EEAD4] group-hover:scale-125 group-hover:bg-[#5EEAD4] group-hover:shadow-[0_0_12px_#5EEAD4] transition-all duration-300 z-10" />
 
-              <div className="p-6 sm:p-8 rounded-3xl bg-[#11161D] border border-[#1E2733] group-hover:border-[#5EEAD4]/50 transition-all duration-300 shadow-[0_10px_30px_rgba(0,0,0,0.5)]">
-                {/* Meta Row: Period + Badge */}
+              <SpotlightCard className="p-6 sm:p-8 rounded-3xl bg-[#11161D] border border-[#1E2733] group-hover:border-[#5EEAD4]/50 transition-all duration-300 shadow-[0_10px_30px_rgba(0,0,0,0.5)]">
+                {/* Meta Row: Period + Badge + Optional Repo Link */}
                 <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
-                  <span className="font-mono text-xs text-[#5EEAD4] font-medium tracking-wide">
+                  <span className="font-mono text-xs text-[#5EEAD4] font-semibold tracking-wide">
                     {exp.period}
                   </span>
-                  <span className="font-mono text-[10px] uppercase px-2.5 py-1 rounded-full bg-[#161D28] border border-[#1E2733] text-[#8AA2FF]">
-                    {exp.badge}
-                  </span>
+                  <div className="flex items-center gap-2">
+                    <span className="font-mono text-[10px] uppercase px-2.5 py-1 rounded-full bg-[#161D28] border border-[#1E2733] text-[#8AA2FF]">
+                      {exp.badge}
+                    </span>
+                    {exp.repoUrl && (
+                      <a
+                        href={exp.repoUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 font-mono text-[10px] uppercase px-2.5 py-1 rounded-full bg-[#0C0C0C] border border-[#1E2733] text-[#D7E2EA]/80 hover:text-[#5EEAD4] hover:border-[#5EEAD4]/60 transition-colors"
+                      >
+                        <Github className="w-3 h-3" />
+                        <span>Repo</span>
+                      </a>
+                    )}
+                  </div>
                 </div>
 
                 {/* Role & Org */}
@@ -61,7 +97,7 @@ export const ExperienceSection: React.FC = () => {
                   {exp.role}
                 </h3>
                 <div className="font-mono text-xs sm:text-sm text-[#D7E2EA]/70 mt-1 flex items-center gap-2">
-                  <Briefcase className="w-3.5 h-3.5 text-[#5EEAD4]" />
+                  <Briefcase className="w-3.5 h-3.5 text-[#5EEAD4] shrink-0" />
                   <span>{exp.organization}</span>
                 </div>
 
@@ -91,7 +127,7 @@ export const ExperienceSection: React.FC = () => {
                     </span>
                   ))}
                 </div>
-              </div>
+              </SpotlightCard>
             </FadeIn>
           ))}
         </div>

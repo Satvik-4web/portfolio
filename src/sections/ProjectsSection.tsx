@@ -1,10 +1,21 @@
-import React from 'react';
+import React, { useState, useMemo } from 'react';
+import { motion } from 'framer-motion';
 import { featuredProjects, secondaryProjects, extraRepos } from '../data/projects';
 import { ProjectCard } from '../components/ui/ProjectCard';
 import { FadeIn } from '../components/ui/FadeIn';
+import { SpotlightCard } from '../components/ui/SpotlightCard';
 import { Github, ExternalLink, Code2, Layers, Sparkles } from 'lucide-react';
 
+type FilterDomain = 'All' | 'AI & ML' | 'Full-Stack & DB';
+
 export const ProjectsSection: React.FC = () => {
+  const [filter, setFilter] = useState<FilterDomain>('All');
+
+  const filteredSecondary = useMemo(() => {
+    if (filter === 'All') return secondaryProjects;
+    return secondaryProjects.filter((p) => p.domain === filter);
+  }, [filter]);
+
   return (
     <section
       id="projects"
@@ -26,12 +37,12 @@ export const ProjectsSection: React.FC = () => {
             Projects
           </h2>
           <p className="font-mono text-xs sm:text-sm text-[#5EEAD4] mt-4 tracking-wider uppercase">
-            ~/satvik/selected-work · Category A: 5 Featured Engineering Systems
+            ~/satvik/selected-work · Category A: {featuredProjects.length} Flagship Systems (Interactive Simulators)
           </p>
         </FadeIn>
 
         {/* Category A: Sticky Stacking Project Cards */}
-        <div className="relative w-full space-y-12 sm:space-y-16">
+        <div className="relative w-full space-y-10 sm:space-y-14">
           {featuredProjects.map((project, index) => (
             <ProjectCard
               key={project.slug}
@@ -42,92 +53,114 @@ export const ProjectsSection: React.FC = () => {
           ))}
         </div>
 
-        {/* Category B: Additional Engineering Projects Grid */}
+        {/* Category B: Additional Engineering & ML Builds with Filter Pills */}
         <div className="mt-32 sm:mt-40 pt-16 border-t border-[#1E2733]">
           <FadeIn delay={0.1} y={30} className="mb-10 sm:mb-12">
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
               <div>
                 <span className="font-mono text-xs text-[#8AA2FF] uppercase tracking-widest flex items-center gap-1.5">
                   <Code2 className="w-3.5 h-3.5 text-[#8AA2FF]" />
-                  <span>Category B // Additional Engineering Systems & Research</span>
+                  <span>Category B // ML Pipelines, Research &amp; Enterprise Systems</span>
                 </span>
                 <h3 className="font-sans font-bold text-2xl sm:text-3xl text-[#D7E2EA] tracking-tight mt-2">
-                  Specialized Architectures & Research Builds
+                  Competition ML, Research &amp; Institutional Platforms
                 </h3>
               </div>
-              <p className="font-mono text-xs text-[#D7E2EA]/60 max-w-md">
-                Verified secondary implementations spanning streaming RAG, deep sequence modeling, statistical ML benchmarks, and enterprise database systems.
-              </p>
+
+              {/* Filter Bar */}
+              <div className="inline-flex items-center gap-1 p-1 rounded-full bg-[#11161D] border border-[#1E2733] self-start lg:self-auto">
+                {(['All', 'AI & ML', 'Full-Stack & DB'] as FilterDomain[]).map((tab) => {
+                  const active = filter === tab;
+                  return (
+                    <button
+                      key={tab}
+                      type="button"
+                      onClick={() => setFilter(tab)}
+                      className={`relative px-3.5 py-1.5 rounded-full font-mono text-xs uppercase transition-colors ${
+                        active ? 'text-[#0C0C0C] font-bold' : 'text-[#D7E2EA]/70 hover:text-white'
+                      }`}
+                    >
+                      {active && (
+                        <motion.span
+                          layoutId="projectFilterPill"
+                          transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                          className="absolute inset-0 rounded-full bg-[#5EEAD4] -z-0"
+                        />
+                      )}
+                      <span className="relative z-10">{tab}</span>
+                    </button>
+                  );
+                })}
+              </div>
             </div>
           </FadeIn>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {secondaryProjects.map((item, idx) => (
-              <FadeIn
+          <motion.div layout className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {filteredSecondary.map((item) => (
+              <motion.div
+                layout
                 key={item.slug}
-                delay={idx * 0.08}
-                y={20}
-                className="p-6 sm:p-7 rounded-3xl bg-[#11161D] border border-[#1E2733] hover:border-[#8AA2FF]/60 transition-all duration-300 flex flex-col justify-between group shadow-[0_10px_30px_rgba(0,0,0,0.5)]"
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -12 }}
+                transition={{ duration: 0.25 }}
               >
-                <div>
-                  {/* Top Bar: Number & Status */}
-                  <div className="flex items-center justify-between font-mono text-xs mb-3">
-                    <span className="text-white/40">{item.number}</span>
-                    <span className="text-[10px] uppercase px-2.5 py-0.5 rounded-full bg-[#161D28] border border-[#1E2733] text-[#8AA2FF]">
-                      {item.statusTag}
-                    </span>
-                  </div>
-
-                  {/* Title & Category */}
-                  <span className="font-mono text-[11px] text-[#5EEAD4] uppercase tracking-wider block font-semibold">
-                    {item.category}
-                  </span>
-                  <h4 className="font-sans font-bold text-xl text-[#D7E2EA] group-hover:text-white transition-colors mt-1">
-                    {item.name}
-                  </h4>
-
-                  {/* Description */}
-                  <p className="text-xs sm:text-sm text-[#D7E2EA]/70 font-light mt-3 leading-relaxed">
-                    {item.description}
-                  </p>
-
-                  {/* Highlights Bullet List */}
-                  <ul className="mt-4 space-y-1.5 border-t border-[#1E2733]/60 pt-3">
-                    {item.highlights.map((h, i) => (
-                      <li key={i} className="font-mono text-xs text-[#D7E2EA]/70 flex items-start gap-2 leading-relaxed">
-                        <span className="text-[#5EEAD4] shrink-0">↳</span>
-                        <span>{h}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                {/* Bottom Row: Stack Pills + Repo Link */}
-                <div className="mt-6 pt-4 border-t border-[#1E2733]/60 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                  <div className="flex flex-wrap gap-1.5">
-                    {item.stack.map((tech) => (
-                      <span
-                        key={tech}
-                        className="font-mono text-[10px] px-2 py-0.5 rounded bg-[#161D28] text-[#D7E2EA]/70 border border-[#1E2733]"
-                      >
-                        {tech}
+                <SpotlightCard className="h-full p-6 sm:p-7 rounded-3xl bg-[#11161D] border border-[#1E2733] hover:border-[#8AA2FF]/60 transition-all duration-300 group shadow-[0_10px_30px_rgba(0,0,0,0.5)]">
+                  <div>
+                    <div className="flex items-center justify-between font-mono text-xs mb-3">
+                      <span className="text-white/40">{item.number}</span>
+                      <span className="text-[10px] uppercase px-2.5 py-0.5 rounded-full bg-[#161D28] border border-[#1E2733] text-[#8AA2FF]">
+                        {item.statusTag}
                       </span>
-                    ))}
+                    </div>
+
+                    <span className="font-mono text-[11px] text-[#5EEAD4] uppercase tracking-wider block font-semibold">
+                      {item.category}
+                    </span>
+                    <h4 className="font-sans font-bold text-xl text-[#D7E2EA] group-hover:text-white transition-colors mt-1">
+                      {item.name}
+                    </h4>
+
+                    <p className="text-xs sm:text-sm text-[#D7E2EA]/70 font-light mt-3 leading-relaxed">
+                      {item.description}
+                    </p>
+
+                    <ul className="mt-4 space-y-1.5 border-t border-[#1E2733]/60 pt-3">
+                      {item.highlights.map((h, i) => (
+                        <li key={i} className="font-mono text-xs text-[#D7E2EA]/70 flex items-start gap-2 leading-relaxed">
+                          <span className="text-[#5EEAD4] shrink-0">↳</span>
+                          <span>{h}</span>
+                        </li>
+                      ))}
+                    </ul>
                   </div>
 
-                  <a
-                    href={item.repoUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 font-mono text-xs text-[#5EEAD4] hover:underline shrink-0 self-start sm:self-auto"
-                  >
-                    <Github className="w-3.5 h-3.5" />
-                    <span>View Repository</span>
-                  </a>
-                </div>
-              </FadeIn>
+                  <div className="mt-6 pt-4 border-t border-[#1E2733]/60 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div className="flex flex-wrap gap-1.5">
+                      {item.stack.map((tech) => (
+                        <span
+                          key={tech}
+                          className="font-mono text-[10px] px-2 py-0.5 rounded bg-[#161D28] text-[#D7E2EA]/75 border border-[#1E2733]"
+                        >
+                          {tech}
+                        </span>
+                      ))}
+                    </div>
+
+                    <a
+                      href={item.repoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 font-mono text-xs text-[#5EEAD4] hover:underline shrink-0 self-start sm:self-auto"
+                    >
+                      <Github className="w-3.5 h-3.5" />
+                      <span>View Source</span>
+                    </a>
+                  </div>
+                </SpotlightCard>
+              </motion.div>
             ))}
-          </div>
+          </motion.div>
         </div>
 
         {/* Extra Public Repositories: "also on GitHub" */}
@@ -161,7 +194,7 @@ export const ProjectsSection: React.FC = () => {
                   href={repo.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group p-5 rounded-2xl bg-[#11161D] border border-[#1E2733] hover:border-[#5EEAD4]/60 transition-all duration-300 flex flex-col justify-between"
+                  className="group p-5 rounded-2xl bg-[#11161D] border border-[#1E2733] hover:border-[#5EEAD4]/60 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between"
                 >
                   <div>
                     <div className="flex items-center justify-between">
