@@ -42,7 +42,7 @@ export const services: ServiceItem[] = [
     title: "OBE Analytics, 3NF Modeling & RBAC",
     technologies: ["MySQL", "Oracle / PL/SQL", "Supabase", "PHP", "SQLite", "ACID Transactions"],
     description: "Developing Outcome-Based Education (OBE) attainment trackers for NBA accreditation, Oracle 19c 3NF/BCNF trigger engines, and 5-tier role-based authentication APIs.",
-    proofSlug: "coframe",
+    proofSlug: "nba-sar-platform",
     proofLabel: "NBA SAR Platform & Systems",
   },
   {

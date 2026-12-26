@@ -1,15 +1,69 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { featuredProjects, secondaryProjects, extraRepos } from '../data/projects';
 import { ProjectCard } from '../components/ui/ProjectCard';
 import { FadeIn } from '../components/ui/FadeIn';
 import { SpotlightCard } from '../components/ui/SpotlightCard';
-import { Github, ExternalLink, Code2, Layers, Sparkles } from 'lucide-react';
+import { Github, ExternalLink, Code2, Layers, Sparkles, Star } from 'lucide-react';
 
 type FilterDomain = 'All' | 'AI & ML' | 'Full-Stack & DB';
 
+interface LiveRepoMeta {
+  language: string | null;
+  stars: number;
+  updatedAt: string;
+  description: string | null;
+}
+
+const LANGUAGE_COLORS: Record<string, string> = {
+  Python: '#F5C26B',
+  TypeScript: '#8AA2FF',
+  JavaScript: '#F5C26B',
+  PHP: '#8AA2FF',
+  'C#': '#5EEAD4',
+  'C++': '#FB7185',
+};
+
+function formatShortDate(iso: string): string {
+  try {
+    const d = new Date(iso);
+    return d.toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
+  } catch {
+    return '';
+  }
+}
+
 export const ProjectsSection: React.FC = () => {
   const [filter, setFilter] = useState<FilterDomain>('All');
+  const [repoMetaMap, setRepoMetaMap] = useState<Record<string, LiveRepoMeta>>({});
+
+  useEffect(() => {
+    const controller = new AbortController();
+    fetch('https://api.github.com/users/Satvik-4web/repos?sort=updated&per_page=100', {
+      signal: controller.signal,
+    })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((repos) => {
+        if (!Array.isArray(repos)) return;
+        const map: Record<string, LiveRepoMeta> = {};
+        for (const r of repos) {
+          if (r && typeof r.name === 'string') {
+            map[r.name.toLowerCase()] = {
+              language: r.language || null,
+              stars: Number(r.stargazers_count) || 0,
+              updatedAt: r.pushed_at || r.updated_at || '',
+              description: r.description || null,
+            };
+          }
+        }
+        setRepoMetaMap(map);
+      })
+      .catch(() => {
+        // Silent graceful fallback to static repo configuration
+      });
+
+    return () => controller.abort();
+  }, []);
 
   const filteredSecondary = useMemo(() => {
     if (filter === 'All') return secondaryProjects;
@@ -60,10 +114,10 @@ export const ProjectsSection: React.FC = () => {
               <div>
                 <span className="font-mono text-xs text-[#8AA2FF] uppercase tracking-widest flex items-center gap-1.5">
                   <Code2 className="w-3.5 h-3.5 text-[#8AA2FF]" />
-                  <span>Category B // ML Pipelines, Research &amp; Enterprise Systems</span>
+                  <span>Category B // ML Pipelines, Research &amp; Institutional Platforms</span>
                 </span>
                 <h3 className="font-sans font-bold text-2xl sm:text-3xl text-[#D7E2EA] tracking-tight mt-2">
-                  Competition ML, Research &amp; Institutional Platforms
+                  Competition ML, Research &amp; Institutional Systems
                 </h3>
               </div>
 
@@ -99,6 +153,7 @@ export const ProjectsSection: React.FC = () => {
             {filteredSecondary.map((item) => (
               <motion.div
                 layout
+                id={`project-${item.slug}`}
                 key={item.slug}
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -163,7 +218,7 @@ export const ProjectsSection: React.FC = () => {
           </motion.div>
         </div>
 
-        {/* Extra Public Repositories: "also on GitHub" */}
+        {/* Extra Public Repositories: "also on GitHub" with Live API metadata */}
         {extraRepos.length > 0 && (
           <FadeIn delay={0.2} y={30} className="mt-28 pt-12 border-t border-[#1E2733]">
             <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
@@ -182,36 +237,66 @@ export const ProjectsSection: React.FC = () => {
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 font-mono text-xs text-[#8AA2FF] hover:underline underline-offset-4"
               >
-                <span>view all public repositories</span>
+                <span>explore all repositories</span>
                 <ExternalLink className="w-3.5 h-3.5" />
               </a>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-              {extraRepos.map((repo) => (
-                <a
-                  key={repo.name}
-                  href={repo.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group p-5 rounded-2xl bg-[#11161D] border border-[#1E2733] hover:border-[#5EEAD4]/60 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between"
-                >
-                  <div>
-                    <div className="flex items-center justify-between">
-                      <span className="font-mono text-xs text-[#D7E2EA] font-semibold group-hover:text-[#5EEAD4] transition-colors truncate">
-                        {repo.name}
-                      </span>
-                      <Github className="w-4 h-4 text-white/40 group-hover:text-white shrink-0 ml-2" />
+              {extraRepos.map((repo) => {
+                const live = repoMetaMap[repo.name.toLowerCase()];
+                const langColor = (live?.language && LANGUAGE_COLORS[live.language]) || '#5EEAD4';
+
+                return (
+                  <a
+                    key={repo.name}
+                    href={repo.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group p-5 rounded-2xl bg-[#11161D] border border-[#1E2733] hover:border-[#5EEAD4]/60 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between"
+                  >
+                    <div>
+                      <div className="flex items-center justify-between">
+                        <span className="font-mono text-xs text-[#D7E2EA] font-semibold group-hover:text-[#5EEAD4] transition-colors truncate">
+                          {repo.name}
+                        </span>
+                        <Github className="w-4 h-4 text-white/40 group-hover:text-white shrink-0 ml-2" />
+                      </div>
+                      <p className="text-xs text-[#D7E2EA]/60 font-light mt-2 line-clamp-2 leading-relaxed">
+                        {repo.description}
+                      </p>
                     </div>
-                    <p className="text-xs text-[#D7E2EA]/60 font-light mt-2 line-clamp-2 leading-relaxed">
-                      {repo.description}
-                    </p>
-                  </div>
-                  <div className="pt-4 mt-2 font-mono text-[10px] text-[#5EEAD4] flex items-center gap-1 opacity-80 group-hover:opacity-100">
-                    <span>↳ explore repo</span>
-                  </div>
-                </a>
-              ))}
+
+                    <div className="pt-4 mt-3 border-t border-[#1E2733]/50 font-mono text-[10px] flex items-center justify-between gap-2">
+                      <span className="text-[#5EEAD4] flex items-center gap-1 opacity-85 group-hover:opacity-100">
+                        <span>↳ explore repo</span>
+                      </span>
+
+                      <div className="flex items-center gap-2.5 text-white/50">
+                        {live?.language && (
+                          <span className="inline-flex items-center gap-1">
+                            <span
+                              className="w-2 h-2 rounded-full"
+                              style={{ backgroundColor: langColor }}
+                            />
+                            <span>{live.language}</span>
+                          </span>
+                        )}
+                        {live && live.stars > 0 && (
+                          <span className="inline-flex items-center gap-0.5 text-[#F5C26B]">
+                            <Star className="w-3 h-3" /> {live.stars}
+                          </span>
+                        )}
+                        {live?.updatedAt && (
+                          <span className="hidden sm:inline text-white/35">
+                            {formatShortDate(live.updatedAt)}
+                          </span>
+                        )}
+                      </div>
+                    </div>
+                  </a>
+                );
+              })}
             </div>
           </FadeIn>
         )}

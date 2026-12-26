@@ -104,22 +104,22 @@ export const AboutSection: React.FC = () => {
           </FadeIn>
 
           {/* Status Row */}
-          <FadeIn delay={0.25} y={15} forceVisible={forceVisible} className="mt-6">
-            <div className="inline-flex flex-wrap items-center justify-center gap-3 sm:gap-4 font-mono text-xs text-[#D7E2EA]/75 bg-[#11161D]/80 border border-[#1E2733] px-4 py-2 rounded-full">
+          <FadeIn delay={0.25} y={15} forceVisible={forceVisible} className="mt-5">
+            <div className="inline-flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 font-mono text-[11px] sm:text-xs text-[#D7E2EA]/75 bg-[#11161D]/85 border border-[#1E2733] px-4 py-2 rounded-full">
               <span className="flex items-center gap-2 text-[#5EEAD4]">
                 <span className="w-2 h-2 rounded-full bg-[#5EEAD4] animate-pulse" />
-                <span>TIET · B.E. Computer Engineering (2028)</span>
+                <span>TIET &apos;28</span>
               </span>
-              <span className="text-white/30 hidden sm:inline">•</span>
+              <span className="text-white/30">·</span>
               <span className="text-[#8AA2FF]">NBA SAR Intern (DSAI)</span>
-              <span className="text-white/30 hidden sm:inline">•</span>
-              <span className="text-white/70">Agency CTO</span>
+              <span className="text-white/30">·</span>
+              <span className="text-white/75">Agency CTO</span>
             </div>
           </FadeIn>
         </div>
 
         {/* Spacing to Contact Button */}
-        <div className="h-10 sm:h-14 md:h-16" />
+        <div className="h-8 sm:h-10 md:h-12" />
 
         {/* Contact Button */}
         <FadeIn delay={0.3} y={20} forceVisible={forceVisible}>

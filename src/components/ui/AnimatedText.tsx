@@ -42,7 +42,7 @@ export const AnimatedText: React.FC<AnimatedTextProps> = ({
 
   const { scrollYProgress } = useScroll({
     target: containerRef,
-    offset: ['start 0.85', 'end 0.35'],
+    offset: ['start 0.92', 'end 0.58'],
   });
 
   useEffect(() => {

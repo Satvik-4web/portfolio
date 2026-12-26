@@ -48,8 +48,13 @@ export const ServicesSection: React.FC = () => {
               key={item.number}
               delay={index * 0.08}
               y={25}
-              className="py-10 sm:py-12 md:py-14 flex flex-col md:flex-row items-start justify-between gap-6 md:gap-12 group hover:bg-black/[0.02] -mx-4 px-4 rounded-2xl transition-colors duration-200"
+              className="relative py-10 sm:py-12 md:py-14 flex flex-col md:flex-row items-start justify-between gap-6 md:gap-12 group hover:bg-black/[0.025] -mx-4 px-4 rounded-2xl transition-colors duration-200 overflow-hidden"
             >
+              {/* Hover bottom accent bar */}
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute bottom-0 left-4 right-4 h-[2px] bg-[#0C0C0C] scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-300"
+              />
               {/* Left: Giant Number */}
               <div
                 className="font-black text-[#0C0C0C]/25 group-hover:text-[#0C0C0C] leading-none select-none shrink-0 transition-colors duration-300 w-24 sm:w-32"

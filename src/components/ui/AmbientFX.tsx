@@ -108,9 +108,9 @@ export const AmbientFX: React.FC<AmbientFXProps> = ({ onOpenCommandPalette }) =>
         }}
       />
 
-      {/* 4. Floating Glassmorphic Section Pill Dock */}
+      {/* 4. Floating Glassmorphic Section Pill Dock (auto-tucks cleanly when Contact footer is active) */}
       <AnimatePresence>
-        {showDock && (
+        {showDock && activeSection !== 'contact' && (
           <motion.nav
             initial={reducedMotion ? { opacity: 1 } : { opacity: 0, y: 24, x: '-50%' }}
             animate={{ opacity: 1, y: 0, x: '-50%' }}
