@@ -1,37 +1,37 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
-import { Mic, Terminal, Cpu, CheckCircle2, Volume2, Zap } from 'lucide-react';
+import { Mic, Terminal, Cpu, CheckCircle2, ShieldCheck, Zap } from 'lucide-react';
 
 const COMMANDS = [
   {
     id: 'cmd-1',
-    short: 'Launch Workspace',
-    voice: '"Open VS Code in Satvik portfolio and start dev server"',
-    intent: 'OS_PROCESS_SPAWN + SHELL_EXEC',
-    model: 'ollama/llama3.2:local',
+    short: 'Playwright Auto',
+    voice: '"Open portal, verify form state and capture summary"',
+    intent: 'WHISPER_STT + PLAYWRIGHT_SKILL',
+    model: 'ollama · mcp/browser + gate',
     latency: '142ms',
-    vram: '4.1 GB',
-    action: 'Spawned code.exe & npm run dev (PID 14820)',
+    skills: 'Skill #3 / 8',
+    action: 'Approval-gated Playwright task executed cleanly',
   },
   {
     id: 'cmd-2',
-    short: 'Summarize PDF',
-    voice: '"Summarize latest SceneNav GeoTIFF calibration report"',
-    intent: 'LOCAL_FILE_READ + OLLAMA_SYNTHESIS',
-    model: 'ollama/qwen2.5:7b',
-    latency: '188ms',
-    vram: '5.3 GB',
-    action: 'Synthesized 4 metrics offline (0 bytes uploaded)',
+    short: 'MCP Workspace',
+    voice: '"Query local docs via MCP tool and summarize context"',
+    intent: 'MCP_SERVER_BRIDGE + OLLAMA_PLAN',
+    model: 'ollama · mcp/filesystem + rag',
+    latency: '168ms',
+    skills: 'Skill #6 / 8',
+    action: 'Synthesized via MCP tool call (100-cmd harness ready)',
   },
   {
     id: 'cmd-3',
-    short: 'Windows Bridge',
-    voice: '"Toggle Bluetooth audio & dim external display to 40%"',
-    intent: 'WINDOWS_POWERSHELL_BRIDGE',
-    model: 'ollama/llama3.2:local',
+    short: 'Windows Control',
+    voice: '"Launch VS Code workspace and start FastAPI backend"',
+    intent: 'WINDOWS_AUTOMATION_SKILL',
+    model: 'ollama · desktop/process-skill',
     latency: '96ms',
-    vram: '3.9 GB',
-    action: 'Executed WMI brightness + WinRT device action',
+    skills: 'Skill #1 / 8',
+    action: 'Confirmed approval gate -> spawned FastAPI worker',
   }
 ];
 
@@ -77,10 +77,10 @@ export const RallyScene: React.FC = () => {
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#1E2733]/80 pb-3 text-xs text-[#D7E2EA]/70">
         <div className="flex items-center gap-2">
           <span className="w-2 h-2 rounded-full bg-[#F5C26B] animate-pulse" />
-          <span className="text-[#F5C26B]">RALLY 3.0 // WINDOWS VOICE AGENT</span>
+          <span className="text-[#F5C26B]">RALLY 3.0 // WHISPER + MCP DESKTOP AGENT</span>
         </div>
         <span className="text-[10px] px-2 py-0.5 rounded bg-[#F5C26B]/10 border border-[#F5C26B]/30 text-[#F5C26B]">
-          ELECTRON + FASTAPI + OLLAMA
+          8 SKILLS · 100-CMD HARNESS
         </span>
       </div>
 
@@ -88,9 +88,9 @@ export const RallyScene: React.FC = () => {
       <div className="flex-1 p-4 rounded-2xl bg-[#090D14] border border-[#1E2733] flex flex-col items-center justify-between gap-3">
         <div className="flex items-center justify-between w-full text-[10px] text-white/50">
           <span className="flex items-center gap-1.5 text-[#5EEAD4]">
-            <Mic className="w-3.5 h-3.5" /> ON-DEVICE AUDIO STREAM
+            <Mic className="w-3.5 h-3.5" /> WHISPER LOCAL STT
           </span>
-          <span className="text-[#8AA2FF]">16kHz · ZERO CLOUD STT</span>
+          <span className="text-[#8AA2FF]">PLAYWRIGHT + ELECTRON HUD</span>
         </div>
 
         <div className="flex items-center justify-center gap-1.5 h-20 my-auto">
@@ -177,18 +177,18 @@ export const RallyScene: React.FC = () => {
       {/* Live Metrics Strip */}
       <div className="grid grid-cols-3 gap-2 text-[10px]">
         <div className="p-2 rounded-xl bg-[#0C0C0C]/70 border border-[#1E2733] flex items-center justify-between">
-          <span className="text-white/40">DISPATCH</span>
-          <span className="text-[#5EEAD4] font-bold">{current.latency}</span>
+          <span className="text-white/40">SKILLS</span>
+          <span className="text-[#5EEAD4] font-bold">{current.skills}</span>
         </div>
         <div className="p-2 rounded-xl bg-[#0C0C0C]/70 border border-[#1E2733] flex items-center justify-between">
-          <span className="text-white/40">VRAM</span>
-          <span className="text-[#F5C26B] font-bold">{current.vram}</span>
-        </div>
-        <div className="p-2 rounded-xl bg-[#0C0C0C]/70 border border-[#1E2733] flex items-center justify-between">
-          <span className="text-white/40">CLOUD</span>
-          <span className="text-[#8AA2FF] font-bold flex items-center gap-1">
-            <Volume2 className="w-3 h-3" /> 0 B
+          <span className="text-white/40">GATE</span>
+          <span className="text-[#F5C26B] font-bold flex items-center gap-1">
+            <ShieldCheck className="w-3 h-3" /> Safe
           </span>
+        </div>
+        <div className="p-2 rounded-xl bg-[#0C0C0C]/70 border border-[#1E2733] flex items-center justify-between">
+          <span className="text-white/40">EVAL</span>
+          <span className="text-[#8AA2FF] font-bold">E2E Pending</span>
         </div>
       </div>
     </div>

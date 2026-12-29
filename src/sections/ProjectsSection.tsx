@@ -1,10 +1,10 @@
 import React, { useState, useMemo, useEffect } from 'react';
-import { motion } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
 import { featuredProjects, secondaryProjects, extraRepos } from '../data/projects';
 import { ProjectCard } from '../components/ui/ProjectCard';
 import { FadeIn } from '../components/ui/FadeIn';
 import { SpotlightCard } from '../components/ui/SpotlightCard';
-import { Github, ExternalLink, Code2, Layers, Sparkles, Star } from 'lucide-react';
+import { Github, ExternalLink, Code2, Layers, Sparkles, Star, Eye, X } from 'lucide-react';
 
 type FilterDomain = 'All' | 'AI & ML' | 'Full-Stack & DB';
 
@@ -36,6 +36,7 @@ function formatShortDate(iso: string): string {
 export const ProjectsSection: React.FC = () => {
   const [filter, setFilter] = useState<FilterDomain>('All');
   const [repoMetaMap, setRepoMetaMap] = useState<Record<string, LiveRepoMeta>>({});
+  const [liveModalProject, setLiveModalProject] = useState<{ name: string; url: string } | null>(null);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -91,7 +92,7 @@ export const ProjectsSection: React.FC = () => {
             Projects
           </h2>
           <p className="font-mono text-xs sm:text-sm text-[#5EEAD4] mt-4 tracking-wider uppercase">
-            ~/satvik/selected-work · Category A: {featuredProjects.length} Flagship Systems (Interactive Simulators)
+            ~/satvik/selected-work · 5 Major Resume Systems + ELC CampusVerse (Live Previews &amp; Interactive Sims)
           </p>
         </FadeIn>
 
@@ -202,15 +203,27 @@ export const ProjectsSection: React.FC = () => {
                       ))}
                     </div>
 
-                    <a
-                      href={item.repoUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 font-mono text-xs text-[#5EEAD4] hover:underline shrink-0 self-start sm:self-auto"
-                    >
-                      <Github className="w-3.5 h-3.5" />
-                      <span>View Source</span>
-                    </a>
+                    <div className="flex items-center gap-3 shrink-0 self-start sm:self-auto">
+                      {item.liveUrl && (
+                        <button
+                          type="button"
+                          onClick={() => setLiveModalProject({ name: item.name, url: item.liveUrl! })}
+                          className="inline-flex items-center gap-1.5 font-mono text-xs text-[#8AA2FF] hover:text-white transition-colors"
+                        >
+                          <Eye className="w-3.5 h-3.5" />
+                          <span>Live Preview</span>
+                        </button>
+                      )}
+                      <a
+                        href={item.repoUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 font-mono text-xs text-[#5EEAD4] hover:underline"
+                      >
+                        <Github className="w-3.5 h-3.5" />
+                        <span>Source</span>
+                      </a>
+                    </div>
                   </div>
                 </SpotlightCard>
               </motion.div>
@@ -301,6 +314,59 @@ export const ProjectsSection: React.FC = () => {
           </FadeIn>
         )}
       </div>
+
+      {/* Live Website Embed Preview Modal for Deployed Category B Platforms */}
+      <AnimatePresence>
+        {liveModalProject && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setLiveModalProject(null)}
+            className="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4 sm:p-8"
+            role="dialog"
+            aria-modal="true"
+            aria-label={`${liveModalProject.name} live preview`}
+          >
+            <div
+              onClick={(e) => e.stopPropagation()}
+              className="w-full max-w-6xl h-[82vh] rounded-3xl bg-[#11161D] border border-[#1E2733] flex flex-col overflow-hidden shadow-2xl"
+            >
+              <div className="flex items-center justify-between px-5 py-3.5 border-b border-[#1E2733] font-mono text-xs">
+                <div className="flex items-center gap-3 min-w-0">
+                  <span className="w-2.5 h-2.5 rounded-full bg-[#5EEAD4] animate-pulse shrink-0" />
+                  <span className="text-[#D7E2EA] font-bold truncate">{liveModalProject.name}</span>
+                  <span className="text-white/40 hidden sm:inline truncate">{liveModalProject.url}</span>
+                </div>
+                <div className="flex items-center gap-3 shrink-0">
+                  <a
+                    href={liveModalProject.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#5EEAD4]/15 border border-[#5EEAD4]/40 text-[#5EEAD4] hover:bg-[#5EEAD4] hover:text-[#0C0C0C] font-bold transition-colors"
+                  >
+                    <span>Open New Tab</span>
+                    <ExternalLink className="w-3.5 h-3.5" />
+                  </a>
+                  <button
+                    type="button"
+                    onClick={() => setLiveModalProject(null)}
+                    className="p-1.5 rounded-full bg-[#161D28] border border-[#1E2733] text-white/80 hover:text-white"
+                  >
+                    <X className="w-4 h-4" />
+                  </button>
+                </div>
+              </div>
+              <iframe
+                src={liveModalProject.url}
+                title={`${liveModalProject.name} Live Preview`}
+                className="w-full flex-1 bg-[#0C0C0C] border-0"
+                loading="lazy"
+              />
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </section>
   );
 };

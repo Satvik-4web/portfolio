@@ -113,7 +113,7 @@ export const AboutSection: React.FC = () => {
               <span className="text-white/30">·</span>
               <span className="text-[#8AA2FF]">NBA SAR Intern (DSAI)</span>
               <span className="text-white/30">·</span>
-              <span className="text-white/75">Agency CTO</span>
+              <span className="text-white/75">{profile.academics}</span>
             </div>
           </FadeIn>
         </div>

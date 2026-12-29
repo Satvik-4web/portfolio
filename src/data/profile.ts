@@ -9,6 +9,8 @@ export interface Profile {
   institution: string;
   degree: string;
   graduationYear: string;
+  academics: string;
+  coursework: string[];
   email: string;
   phone: string;
   linkedin: string;
@@ -25,14 +27,22 @@ export interface Profile {
 export const profile: Profile = {
   name: "Satvik",
   fullName: "Satvik Ganda",
-  role: "AI Engineering | Machine Learning | RAG & LLM Systems | Computer Vision",
+  role: "AI / ML Engineering | Agentic AI | Computer Vision",
   positioning: "AI Engineer & Systems Builder",
   centralMessage: "Building Intelligent Systems That Actually Work.",
-  headline: "Building AI systems from data to deployment — RAG pipelines on local LLMs, multi-agent workflows, computer vision, and full-stack platforms.",
-  secondaryHeadline: "Computer Engineering @ TIET '28 · Software Dev Intern (NBA SAR / DSAI) · Agency Co-founder & CTO",
+  headline: "Building AI systems from data to deployment — GPS-denied visual localization, collaborative human-AI workspaces, local RAG, and desktop voice agents.",
+  secondaryHeadline: "B.E. Computer Engineering @ TIET '28 · Software Dev Intern (NBA SAR Platform, DSAI)",
   institution: "Thapar Institute of Engineering & Technology (TIET), Patiala",
-  degree: "B.E. in Computer Engineering",
+  degree: "B.E. Computer Engineering",
   graduationYear: "2028",
+  academics: "Class 10: 94.2% · Class 12: 84.2%",
+  coursework: [
+    "Data Structures & Algorithms",
+    "AI & ML",
+    "Image Processing",
+    "DBMS",
+    "Probability & Statistics"
+  ],
   email: "sganda_be24@thapar.edu",
   phone: "+91 98773 60944",
   linkedin: "https://www.linkedin.com/in/satvik-ganda/",
@@ -43,15 +53,15 @@ export const profile: Profile = {
   resumeUrl: "./resume.pdf",
   tagline: "BUILD → BREAK → LEARN → REBUILD",
   bioParagraphs: [
-    "I'm a Computer Engineering undergraduate at Thapar Institute of Engineering & Technology (Class of 2028) building AI systems from data to deployment: RAG pipelines on local LLMs, multi-agent workflows, computer-vision models, and production-style ML pipelines.",
-    "Currently working as a Software Development Intern on the NBA Self-Assessment Report (SAR) platform at DSAI, TIET, while serving as Co-founder & CTO of a development agency.",
-    "I enjoy moving from an open-ended problem statement to a working, evaluated prototype—whether that's GPS-denied aerial localization aligned with DRDO DIA-CoE, a 24-hour collaborative human-AI workspace, or an ELC-funded 3D/VR campus platform."
+    "I'm a B.E. Computer Engineering undergraduate at Thapar Institute of Engineering & Technology (Expected 2028) working across AI/ML engineering, Agentic AI, and Computer Vision.",
+    "Currently a Software Development Intern on the NBA Self-Assessment Report (SAR) platform at DSAI, TIET, building Outcome-Based Education (OBE) workflows and Course Outcome attainment analytics.",
+    "Across SceneNav AI (DRDO DIA-CoE aligned visual localization), COFRAME (collaborative human-AI workspace), Sovara AI (local RAG orchestration), RALLY 3.0 (MCP/Whisper desktop voice agent), Amazon ML Challenge 2026, and the INR 1.1 lakh ELC-funded CampusVerse VR platform, I focus on taking ideas from open-ended problems to working systems."
   ],
   currentlyExploring: [
-    "Multi-Agent Orchestration & Recovery",
-    "Local LLMs & RAG (Ollama + Qdrant)",
-    "Visual Geo-Localization & GeoTIFF",
-    "Desktop Voice Agents (RALLY 3.0)",
+    "GPS-Denied Visual Localization & EKF",
+    "Multi-Agent Co-Editing (NOVA + PIXEL)",
+    "Local LLMs, Qdrant RAG & MCP",
+    "Whisper Voice & Playwright Automation",
     "Outcome-Based Academic Analytics"
   ]
 };

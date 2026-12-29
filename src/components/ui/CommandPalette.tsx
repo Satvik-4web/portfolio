@@ -60,7 +60,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onClose 
         id: 'sec-proj',
         group: 'Sections',
         title: 'Featured Projects',
-        subtitle: 'Sovara AI, COFRAME, SceneNav AI, RALLY 3.0, NexTime, CampusVerse',
+        subtitle: 'SceneNav AI, COFRAME, Sovara AI, RALLY 3.0, Amazon ML 2026, CampusVerse',
         icon: <Layers className="w-4 h-4 text-[#5EEAD4]" />,
         run: () => jump('projects'),
       },
